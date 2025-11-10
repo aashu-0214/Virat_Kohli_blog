@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virat Kohli - The King of Cricket</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .author-info {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .author-info p {
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+
+        .cover-image {
+            width: 100%;
+            height: 500px;
+            object-fit: fill;
+            display: block;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            padding: 40px 30px;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .profile-image {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+
+        .profile-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .profile-text h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+
+        .profile-text p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 1.05em;
+        }
+
+        .content {
+            padding: 0 30px 40px 30px;
+        }
+
+        .content h2 {
+            color: #1e3c72;
+            margin: 30px 0 15px;
+            font-size: 1.8em;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 1.05em;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-image:hover {
+            transform: scale(1.05);
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .stats-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .stats-table th,
+        .stats-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .stats-table th {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+
+        .stats-table tbody tr:hover {
+            background: #f5f5f5;
+            transition: background 0.3s ease;
+        }
+
+        .stats-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .achievements {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .achievements h3 {
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .achievements ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .achievements li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .achievements li:before {
+            content: "🏆";
+            position: absolute;
+            left: 0;
+        }
+
+        .comment-section {
+            padding: 40px 30px;
+            background: #f9f9f9;
+        }
+
+        .comment-section h2 {
+            color: #1e3c72;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .comment-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .commenter-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .commenter-info h4 {
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .commenter-info span {
+            color: #888;
+            font-size: 0.85em;
+        }
+
+        .comment-text {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .reply-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .reply-box {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .reply-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .author-badge {
+            background: #667eea;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+
+        .reply-text {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .cover-image {
+                height: 300px;
+            }
+
+            .profile-section {
+                flex-direction: column;
+                align-items: center;
+                padding: 25px 20px;
+            }
+
+            .profile-image {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+                aspect-ratio: 1;
+            }
+
+            .profile-text {
+                width: 100%;
+            }
+
+            .content {
+                padding: 0 20px 25px 20px;
+            }
+
+            .content h2 {
+                font-size: 1.4em;
+            }
+
+            .image-gallery {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .gallery-image {
+                height: 250px;
+            }
+
+            .stats-table {
+                font-size: 0.85em;
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .stats-table th,
+            .stats-table td {
+                padding: 10px 6px;
+                min-width: 70px;
+            }
+
+            .comment-section {
+                padding: 25px 20px;
+            }
+
+            .commenter-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+
+            .author-info {
+                font-size: 0.85em;
+            }
+
+            .cover-image {
+                height: 200px;
+            }
+
+            .content h2 {
+                font-size: 1.2em;
+            }
+
+            .content p {
+                font-size: 0.95em;
+            }
+
+            .stats-table {
+                font-size: 0.75em;
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .stats-table thead,
+            .stats-table tbody,
+            .stats-table tr,
+            .stats-table th,
+            .stats-table td {
+                display: block;
+            }
+
+            .stats-table thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            .stats-table tr {
+                margin-bottom: 15px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 10px;
+            }
+
+            .stats-table td {
+                border: none;
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+                min-width: auto;
+                white-space: normal;
+            }
+
+            .stats-table td:before {
+                position: absolute;
+                left: 10px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                text-align: left;
+                font-weight: bold;
+                content: attr(data-label);
+            }
+
+            .gallery-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏏 Virat Kohli - The King of Cricket 🏏</h1>
+            <div class="author-info">
+                <p><strong>Blog by:</strong> Aashu</p>
+                <p><strong>UID:</strong> 25BCS11415</p>
+                <p><strong>Class:</strong> 404A</p>
+                <p><strong>Subject:</strong> Communication Skills (25PCH-110)</p>
+            </div>
+        </header>
+
+        <img src="https://img.mensxp.com/media/content/2025/Aug/imgae-1-Kohli-smiling_689593f776d0d.jpeg" alt="Virat Kohli Cover" class="cover-image">
+
+        <div class="profile-section">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Virat_Kohli_during_the_India_vs_Aus_4th_Test_match_at_Narendra_Modi_Stadium_on_09_March_2023.jpg" alt="Virat Kohli Profile" class="profile-image">
+            <div class="profile-text">
+                <h2>Introduction</h2>
+                <p>Virat Kohli, born on November 5, 1988, in Delhi, India, is widely regarded as one of the greatest batsmen in the history of cricket. Known for his aggressive batting style, exceptional fitness, and remarkable consistency across all formats of the game, Kohli has redefined modern cricket batting.</p>
+                <p>With a career spanning over 15 years, Kohli has broken numerous records and has become a role model for millions of aspiring cricketers worldwide. His passion for the game, combined with his unwavering dedication and mental strength, has made him a true legend of the sport.</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <h2>Career Statistics</h2>
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>Format</th>
+                        <th>Matches</th>
+                        <th>Runs</th>
+                        <th>Average</th>
+                        <th>Centuries</th>
+                        <th>Highest Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Format"><strong>Test Cricket</strong></td>
+                        <td data-label="Matches">113</td>
+                        <td data-label="Runs">8,848</td>
+                        <td data-label="Average">49.16</td>
+                        <td data-label="Centuries">29</td>
+                        <td data-label="Highest Score">254*</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Format"><strong>ODI Cricket</strong></td>
+                        <td data-label="Matches">292</td>
+                        <td data-label="Runs">13,848</td>
+                        <td data-label="Average">58.18</td>
+                        <td data-label="Centuries">50</td>
+                        <td data-label="Highest Score">183</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Format"><strong>T20I Cricket</strong></td>
+                        <td data-label="Matches">125</td>
+                        <td data-label="Runs">4,188</td>
+                        <td data-label="Average">52.73</td>
+                        <td data-label="Centuries">1</td>
+                        <td data-label="Highest Score">122*</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="achievements">
+                <h3>Major Achievements & Awards</h3>
+                <ul>
+                    <li>ICC ODI Player of the Year: 2012, 2017, 2018</li>
+                    <li>ICC Test Player of the Year: 2018</li>
+                    <li>Sir Garfield Sobers Trophy for ICC Cricketer of the Year: 2017, 2018</li>
+                    <li>Rajiv Gandhi Khel Ratna Award: 2018</li>
+                    <li>Padma Shri Award: 2017</li>
+                    <li>Arjuna Award: 2013</li>
+                    <li>Wisden Leading Cricketer in the World: 2016, 2017, 2018</li>
+                    <li>Most centuries in ODI cricket while chasing (26 centuries)</li>
+                    <li>Fastest to 8,000, 9,000, 10,000, 11,000, 12,000, and 13,000 ODI runs</li>
+                    <li>Captain of India in all three formats (2017-2022)</li>
+                </ul>
+            </div>
+
+            <h2>Photo Gallery</h2>
+            <div class="image-gallery">
+                <img src="https://images.fineartamerica.com/images/artworkimages/medium/3/virat-kohli-wallpaper-vinay-sainath.jpg" alt="Virat Kohli Action Shot 1" class="gallery-image">
+                <img src="https://bsmedia.business-standard.com/_media/bs/img/article/2022-09/08/full/1662657385-7641.jpg" alt="Virat Kohli Action Shot 2" class="gallery-image">
+            </div>
+
+            <h2>Playing Style & Legacy</h2>
+            <p>Virat Kohli's batting technique is characterized by his strong bottom-hand grip, excellent footwork, and the ability to play shots all around the wicket. His cover drives are considered among the most elegant in modern cricket. What sets Kohli apart is his incredible ability to chase targets in ODI cricket, earning him the nickname "Chase Master".</p>
+
+            <p>Beyond his batting prowess, Kohli is known for his aggressive captaincy style and his emphasis on fitness, which has revolutionized Indian cricket. He has inspired a generation of cricketers to prioritize physical fitness and mental conditioning. His passion and intensity on the field are infectious, making him one of the most watched and celebrated athletes globally.</p>
+
+            <h2>Impact Beyond Cricket</h2>
+            <p>Off the field, Virat Kohli is a successful entrepreneur and philanthropist. He owns a chain of fitness centers and a fashion brand. He actively supports various charitable causes and has been vocal about mental health awareness in sports. His marriage to Bollywood actress Anushka Sharma has made him even more prominent in Indian popular culture.</p>
+
+            <p>As Kohli continues to play and break records, his legacy as one of cricket's all-time greats is already firmly established. His contribution to Indian cricket and the sport globally will be remembered for generations to come.</p>
+        </div>
+
+        <div class="comment-section">
+            <h2>💬 Comments</h2>
+            
+            <div class="comment-box">
+                <div class="comment-header">
+                    <div class="commenter-avatar">SS</div>
+                    <div class="commenter-info">
+                        <h4>Sahil Shukla</h4>
+                        <span>Posted on November 8, 2025</span>
+                    </div>
+                </div>
+                <div class="comment-text">
+                    <p>Outstanding blog, Aashu! Virat Kohli is truly an inspiration for every cricket lover. His consistency and dedication to the game are unmatched. The way he handles pressure situations, especially while chasing targets, is phenomenal. He has not only been a great player but also an excellent leader who transformed the Indian cricket team's approach towards fitness and aggression. King Kohli will always remain one of the greatest batsmen of all time! 🏏👑</p>
+                </div>
+                
+                <div class="reply-section">
+                    <div class="reply-box">
+                        <div class="reply-header">
+                            <div class="commenter-avatar">A</div>
+                            <div class="commenter-info">
+                                <h4>Aashu <span class="author-badge">AUTHOR</span></h4>
+                                <span>Replied on November 9, 2025</span>
+                            </div>
+                        </div>
+                        <div class="reply-text">
+                            <p>Thank you so much, Sahil! I completely agree with you. Virat's impact on Indian cricket goes beyond just the numbers. His fitness revolution and mental toughness have set new standards for the entire team. The way he fights till the last ball and never gives up is what makes him truly special. His chasing record speaks volumes about his temperament and ability to perform under pressure. Glad you enjoyed the blog! 🙏🏏</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Virat Kohli Blog | Created by Aashu | All Rights Reserved</p>
+            <p>UID: 25BCS11415 | Class: 404A | Communication Skills (25PCH-110)</p>
+        </footer>
+    </div>
+</body>
+</html>
